@@ -220,6 +220,7 @@
 				<div class="flex flex-wrap items-baseline justify-between gap-x-4">
 					<h3 class="font-semibold">
 						{job.name} |
+
 						<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- external company website -->
 						<a href={job.url} target="_blank" rel="noopener noreferrer">{t.website}</a>
 						| Backend Developer
