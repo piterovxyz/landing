@@ -1,0 +1,17 @@
+piterov.xyz {
+	root * /var/www/piterov.xyz
+	encode zstd gzip
+	file_server
+}
+
+test.piterov.xyz {
+	@allowed remote_ip 37.186.112.231
+
+	handle @allowed {
+		reverse_proxy 127.0.0.1:5173
+	}
+
+	handle {
+		respond "Forbidden" 403
+	}
+}
