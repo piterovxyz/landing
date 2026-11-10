@@ -293,22 +293,24 @@
 	</nav>
 
 	<div>
-		<header class="mb-8 text-center">
+		<header class="mb-8 flex items-center gap-6">
 			<img
 				src="/avatar.jpeg"
 				alt={t.name}
 				width="112"
 				height="112"
-				class="mx-auto mb-4 size-28 border border-gray-200 object-cover object-[50%_20%]"
+				class="size-28 shrink-0 rounded-xl border border-gray-200 object-cover object-[50%_20%]"
 			/>
-			<h1 class="text-3xl font-bold">{t.name}</h1>
-			<p class="mt-1 text-lg font-semibold text-blue-900">{t.title}</p>
-			<p class="mt-2 text-sm text-gray-700">
-				{t.location} •
-				<a href="tel:{phone}">{phone}</a> •
-				<a href="mailto:{email}">{email}</a> •
-				<a href={github} target="_blank" rel="noopener noreferrer">GitHub</a>
-			</p>
+			<div class="min-w-0">
+				<h1 class="text-3xl font-bold">{t.name}</h1>
+				<p class="mt-1 text-lg font-semibold text-blue-900">{t.title}</p>
+				<p class="mt-2 text-sm text-gray-700">
+					{t.location} •
+					<a href="tel:{phone}">{phone}</a> •
+					<a href="mailto:{email}">{email}</a> •
+					<a href={github} target="_blank" rel="noopener noreferrer">GitHub</a>
+				</p>
+			</div>
 		</header>
 
 		<section class="mb-8">
