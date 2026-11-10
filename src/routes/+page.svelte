@@ -11,6 +11,8 @@
 		title: 'Backend Developer (Go)',
 		location: 'Yerevan, Armenia',
 		website: 'Website',
+		downloadPdf: 'Download PDF',
+		generatingPdf: 'Generating...',
 		headings: {
 			about: 'ABOUT ME',
 			skills: 'TECHNICAL SKILLS',
@@ -86,6 +88,8 @@
 		title: 'Backend Developer (Go)',
 		location: 'Ереван, Армения',
 		website: 'Сайт',
+		downloadPdf: 'Скачать PDF',
+		generatingPdf: 'Генерация...',
 		headings: {
 			about: 'О СЕБЕ',
 			skills: 'ТЕХНИЧЕСКИЕ НАВЫКИ',
@@ -157,9 +161,105 @@
 	let lang = $state<Lang>('en');
 	const t = $derived(content[lang]);
 
+	let pdfBusy = $state(false);
+
 	$effect(() => {
 		document.documentElement.lang = lang;
 	});
+
+	async function loadFont(url: string) {
+		const bytes = new Uint8Array(await (await fetch(url)).arrayBuffer());
+		let binary = '';
+		for (const byte of bytes) binary += String.fromCharCode(byte);
+		return btoa(binary);
+	}
+
+	// Native text (not a raster image) so the PDF stays selectable and parseable by ATS systems.
+	// Avatar is intentionally omitted from the PDF.
+	async function downloadPdf() {
+		if (pdfBusy) return;
+		pdfBusy = true;
+		try {
+			const [{ jsPDF }, regular, bold] = await Promise.all([
+				import('jspdf'),
+				loadFont('/fonts/LiberationSans-Regular.ttf'),
+				loadFont('/fonts/LiberationSans-Bold.ttf')
+			]);
+
+			const doc = new jsPDF({ unit: 'mm', format: 'a4' });
+			doc.addFileToVFS('LiberationSans-Regular.ttf', regular);
+			doc.addFont('LiberationSans-Regular.ttf', 'LiberationSans', 'normal');
+			doc.addFileToVFS('LiberationSans-Bold.ttf', bold);
+			doc.addFont('LiberationSans-Bold.ttf', 'LiberationSans', 'bold');
+
+			const margin = 15;
+			const pageHeight = doc.internal.pageSize.getHeight();
+			const textWidth = doc.internal.pageSize.getWidth() - margin * 2;
+			let y = margin;
+
+			const write = (
+				text: string,
+				{ size = 9, bold: isBold = false, indent = 0, gap = 1, gray = 0 } = {}
+			) => {
+				doc.setFont('LiberationSans', isBold ? 'bold' : 'normal');
+				doc.setFontSize(size);
+				doc.setTextColor(gray);
+				const lineHeight = size * 0.3528 * 1.4;
+				for (const line of doc.splitTextToSize(text, textWidth - indent)) {
+					if (y + lineHeight > pageHeight - margin) {
+						doc.addPage();
+						y = margin;
+					}
+					y += lineHeight;
+					doc.text(line, margin + indent, y);
+				}
+				y += gap;
+			};
+
+			const heading = (text: string) => {
+				y += 3;
+				write(text, { size: 10, bold: true, gap: 0 });
+				doc.setDrawColor(0);
+				doc.line(margin, y + 1, margin + textWidth, y + 1);
+				y += 3;
+			};
+
+			write(t.name, { size: 18, bold: true, gap: 0 });
+			write(t.title, { size: 11, bold: true, gap: 0 });
+			write(`${t.location} | ${phone} | ${email} | ${github}`, { gap: 2 });
+
+			heading(t.headings.about);
+			write(t.about);
+
+			heading(t.headings.skills);
+			for (const skill of t.skills) write(`${skill.label}: ${skill.items}`, { gap: 0.5 });
+
+			heading(t.headings.experience);
+			for (const job of t.jobs) {
+				y += 1;
+				write(`${job.name} | ${t.website} (${job.url}) | Backend Developer`, {
+					bold: true,
+					gap: 0
+				});
+				write(job.period, { gray: 90, gap: 0.5 });
+				for (const bullet of job.bullets) write(`• ${bullet}`, { indent: 4, gap: 0.5 });
+			}
+
+			heading(t.headings.projects);
+			write(`${t.project.name} | ${t.project.status}`, { bold: true, gap: 0.5 });
+			write(t.project.text, { gap: 0.5 });
+			write(`${t.project.repoLabel} https://${repo}`);
+
+			heading(t.headings.languages);
+			write(t.spokenLanguages.map((item) => `${item.label}: ${item.level}`).join('   |   '));
+
+			doc.save(`Artur_Piterov_CV_${lang}.pdf`);
+		} catch (error) {
+			console.error('PDF generation failed', error);
+		} finally {
+			pdfBusy = false;
+		}
+	}
 </script>
 
 <svelte:head>
@@ -167,95 +267,114 @@
 </svelte:head>
 
 <main class="mx-auto max-w-2xl px-5 py-10 text-gray-900">
-	<nav class="mb-6 flex justify-end gap-3 text-sm">
-		{#each languages as code (code)}
-			<button
-				type="button"
-				class="cursor-pointer {lang === code
-					? 'font-bold underline'
-					: 'text-gray-500 hover:text-gray-900'}"
-				aria-pressed={lang === code}
-				onclick={() => (lang = code)}
-			>
-				{code.toUpperCase()}
-			</button>
-		{/each}
+	<nav class="mb-6 flex items-center justify-between gap-3 text-sm">
+		<button
+			type="button"
+			class="cursor-pointer text-gray-500 hover:text-gray-900 disabled:cursor-wait disabled:opacity-60"
+			disabled={pdfBusy}
+			onclick={downloadPdf}
+		>
+			{pdfBusy ? t.generatingPdf : t.downloadPdf}
+		</button>
+		<div class="flex gap-3">
+			{#each languages as code (code)}
+				<button
+					type="button"
+					class="cursor-pointer {lang === code
+						? 'font-bold underline'
+						: 'text-gray-500 hover:text-gray-900'}"
+					aria-pressed={lang === code}
+					onclick={() => (lang = code)}
+				>
+					{code.toUpperCase()}
+				</button>
+			{/each}
+		</div>
 	</nav>
 
-	<header class="mb-8 text-center">
-		<h1 class="text-3xl font-bold">{t.name}</h1>
-		<p class="mt-1 text-lg font-semibold text-blue-900">{t.title}</p>
-		<p class="mt-2 text-sm text-gray-700">
-			{t.location} •
-			<a href="tel:{phone}">{phone}</a> •
-			<a href="mailto:{email}">{email}</a> •
-			<a href={github} target="_blank" rel="noopener noreferrer">GitHub</a>
-		</p>
-	</header>
+	<div>
+		<header class="mb-8 text-center">
+			<img
+				src="/avatar.jpeg"
+				alt={t.name}
+				width="112"
+				height="112"
+				class="mx-auto mb-4 size-28 border border-gray-200 object-cover object-[50%_20%]"
+			/>
+			<h1 class="text-3xl font-bold">{t.name}</h1>
+			<p class="mt-1 text-lg font-semibold text-blue-900">{t.title}</p>
+			<p class="mt-2 text-sm text-gray-700">
+				{t.location} •
+				<a href="tel:{phone}">{phone}</a> •
+				<a href="mailto:{email}">{email}</a> •
+				<a href={github} target="_blank" rel="noopener noreferrer">GitHub</a>
+			</p>
+		</header>
 
-	<section class="mb-8">
-		<h2 class="mb-3 border-b border-gray-900 pb-1 text-sm font-bold tracking-wide">
-			{t.headings.about}
-		</h2>
-		<p class="text-sm leading-relaxed">{t.about}</p>
-	</section>
+		<section class="mb-8">
+			<h2 class="mb-3 border-b border-gray-900 pb-1 text-sm font-bold tracking-wide">
+				{t.headings.about}
+			</h2>
+			<p class="text-sm leading-relaxed">{t.about}</p>
+		</section>
 
-	<section class="mb-8">
-		<h2 class="mb-3 border-b border-gray-900 pb-1 text-sm font-bold tracking-wide">
-			{t.headings.skills}
-		</h2>
-		<ul class="space-y-1 text-sm">
-			{#each t.skills as skill (skill.label)}
-				<li><span class="font-semibold">{skill.label}:</span> {skill.items}</li>
-			{/each}
-		</ul>
-	</section>
+		<section class="mb-8">
+			<h2 class="mb-3 border-b border-gray-900 pb-1 text-sm font-bold tracking-wide">
+				{t.headings.skills}
+			</h2>
+			<ul class="space-y-1 text-sm">
+				{#each t.skills as skill (skill.label)}
+					<li><span class="font-semibold">{skill.label}:</span> {skill.items}</li>
+				{/each}
+			</ul>
+		</section>
 
-	<section class="mb-8">
-		<h2 class="mb-3 border-b border-gray-900 pb-1 text-sm font-bold tracking-wide">
-			{t.headings.experience}
-		</h2>
-		{#each t.jobs as job (job.name)}
-			<div class="mb-5 last:mb-0">
-				<div class="flex flex-wrap items-baseline justify-between gap-x-4">
-					<h3 class="font-semibold">
-						{job.name} |
+		<section class="mb-8">
+			<h2 class="mb-3 border-b border-gray-900 pb-1 text-sm font-bold tracking-wide">
+				{t.headings.experience}
+			</h2>
+			{#each t.jobs as job (job.name)}
+				<div class="mb-5 last:mb-0">
+					<div class="flex flex-wrap items-baseline justify-between gap-x-4">
+						<h3 class="font-semibold">
+							{job.name} |
 
-						<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- external company website -->
-						<a href={job.url} target="_blank" rel="noopener noreferrer">{t.website}</a>
-						| Backend Developer
-					</h3>
-					<span class="text-sm whitespace-nowrap text-gray-600">{job.period}</span>
+							<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- external company website -->
+							<a href={job.url} target="_blank" rel="noopener noreferrer">{t.website}</a>
+							| Backend Developer
+						</h3>
+						<span class="text-sm whitespace-nowrap text-gray-600">{job.period}</span>
+					</div>
+					<ul class="mt-2 list-disc space-y-1 pl-5 text-sm">
+						{#each job.bullets as bullet (bullet)}
+							<li>{bullet}</li>
+						{/each}
+					</ul>
 				</div>
-				<ul class="mt-2 list-disc space-y-1 pl-5 text-sm">
-					{#each job.bullets as bullet (bullet)}
-						<li>{bullet}</li>
-					{/each}
-				</ul>
-			</div>
-		{/each}
-	</section>
-
-	<section class="mb-8">
-		<h2 class="mb-3 border-b border-gray-900 pb-1 text-sm font-bold tracking-wide">
-			{t.headings.projects}
-		</h2>
-		<h3 class="font-semibold">{t.project.name} | {t.project.status}</h3>
-		<p class="mt-1 text-sm leading-relaxed">{t.project.text}</p>
-		<p class="mt-2 text-sm">
-			<span class="font-semibold">{t.project.repoLabel}</span>
-			<a href="https://{repo}" target="_blank" rel="noopener noreferrer">{repo}</a>
-		</p>
-	</section>
-
-	<section>
-		<h2 class="mb-3 border-b border-gray-900 pb-1 text-sm font-bold tracking-wide">
-			{t.headings.languages}
-		</h2>
-		<ul class="flex gap-6 text-sm">
-			{#each t.spokenLanguages as item (item.label)}
-				<li><span class="font-semibold">{item.label}:</span> {item.level}</li>
 			{/each}
-		</ul>
-	</section>
+		</section>
+
+		<section class="mb-8">
+			<h2 class="mb-3 border-b border-gray-900 pb-1 text-sm font-bold tracking-wide">
+				{t.headings.projects}
+			</h2>
+			<h3 class="font-semibold">{t.project.name} | {t.project.status}</h3>
+			<p class="mt-1 text-sm leading-relaxed">{t.project.text}</p>
+			<p class="mt-2 text-sm">
+				<span class="font-semibold">{t.project.repoLabel}</span>
+				<a href="https://{repo}" target="_blank" rel="noopener noreferrer">{repo}</a>
+			</p>
+		</section>
+
+		<section>
+			<h2 class="mb-3 border-b border-gray-900 pb-1 text-sm font-bold tracking-wide">
+				{t.headings.languages}
+			</h2>
+			<ul class="flex gap-6 text-sm">
+				{#each t.spokenLanguages as item (item.label)}
+					<li><span class="font-semibold">{item.label}:</span> {item.level}</li>
+				{/each}
+			</ul>
+		</section>
+	</div>
 </main>
