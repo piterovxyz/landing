@@ -1,24 +1,12 @@
-import tailwindcss from '@tailwindcss/vite';
-import adapter from '@sveltejs/adapter-static';
-import { sveltekit } from '@sveltejs/kit/vite';
+import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
 
 export default defineConfig({
-	plugins: [
-		tailwindcss(),
-		sveltekit({
-			compilerOptions: {
-				runes: ({ filename }) =>
-					filename.split(/[/\\]/).includes('node_modules') ? undefined : true
-			},
-
-			adapter: adapter()
-		})
-	],
-	server: {
-		allowedHosts: ['test.piterov.xyz']
-	},
-	preview: {
-		allowedHosts: ['test.piterov.xyz']
-	}
+  plugins: [react()],
+  server: {
+    allowedHosts: ['test.piterov.xyz'],
+  },
+  preview: {
+    allowedHosts: ['test.piterov.xyz'],
+  },
 });

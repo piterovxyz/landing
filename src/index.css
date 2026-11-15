@@ -1,0 +1,220 @@
+:root {
+  color-scheme: dark;
+  --bg: oklch(15% 0.01 264);
+  --text: oklch(93% 0.005 264);
+  --text-muted: oklch(68% 0.015 264);
+  --text-subtle: oklch(80% 0.01 264);
+  --text-faint: oklch(60% 0.015 264);
+  --accent: oklch(78% 0.12 262);
+  --line: oklch(32% 0.01 264);
+  --line-strong: oklch(85% 0.01 264);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  line-height: 1.5;
+}
+
+h1,
+h2,
+h3 {
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+ul {
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: inherit;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.page {
+  max-width: 42rem;
+  margin-inline: auto;
+  padding: 2.5rem 1.25rem;
+}
+
+.strong {
+  font-weight: 600;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+.pdf-button,
+.lang-button:not(.active) {
+  color: var(--text-muted);
+}
+
+.pdf-button:hover,
+.lang-button:not(.active):hover {
+  color: var(--text);
+}
+
+.pdf-button:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+
+.lang-switch {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.lang-button.active {
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.profile {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.avatar {
+  width: 7rem;
+  height: 7rem;
+  flex-shrink: 0;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  object-fit: cover;
+  object-position: 50% 20%;
+}
+
+.profile-info {
+  min-width: 0;
+}
+
+.name {
+  font-size: 1.875rem;
+  line-height: 2.25rem;
+  font-weight: 700;
+}
+
+.title {
+  margin-top: 0.25rem;
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.contacts {
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: var(--text-subtle);
+}
+
+.section {
+  margin-bottom: 2rem;
+}
+
+.section-title {
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--line-strong);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.025em;
+}
+
+.text {
+  font-size: 0.875rem;
+  line-height: 1.625;
+}
+
+.skills,
+.bullets,
+.languages {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+.skills li + li,
+.bullets li + li {
+  margin-top: 0.25rem;
+}
+
+.job {
+  margin-bottom: 1.25rem;
+}
+
+.job:last-child {
+  margin-bottom: 0;
+}
+
+.job-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  column-gap: 1rem;
+}
+
+.job-period {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  white-space: nowrap;
+  color: var(--text-faint);
+}
+
+.bullets {
+  margin-top: 0.5rem;
+  padding-left: 1.25rem;
+  list-style: disc;
+}
+
+.project-text {
+  margin-top: 0.25rem;
+  font-size: 0.875rem;
+  line-height: 1.625;
+}
+
+.project-repo {
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+.languages {
+  display: flex;
+  gap: 1.5rem;
+}
