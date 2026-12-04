@@ -2,7 +2,7 @@ import { StrictMode } from 'react';
 import { createRoot, hydrateRoot } from 'react-dom/client';
 import { defaultLang, isLang } from './lib/i18n.ts';
 import { Resume } from './Resume.tsx';
-import '@fontsource-variable/golos-text';
+import '@fontsource-variable/cascadia-code';
 import './index.css';
 
 const container = document.getElementById('root');

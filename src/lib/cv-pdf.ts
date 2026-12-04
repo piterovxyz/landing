@@ -1,5 +1,5 @@
 import type { jsPDF as JsPdf } from 'jspdf';
-import { email, github, pageTitle, phone, skillList } from '../content/index.ts';
+import { email, github, pageTitle, phone, skillList, telegram } from '../content/index.ts';
 import type { Content } from '../content/types.ts';
 import type { Lang } from './i18n.ts';
 
@@ -141,6 +141,7 @@ function renderCv(JsPdfClass: typeof JsPdf, t: Content, lang: Lang, fonts: Fonts
       { text: phone, url: `tel:${phone}` },
       { text: email, url: `mailto:${email}` },
       { text: displayUrl(github), url: github },
+      { text: displayUrl(telegram), url: telegram },
     ],
     { gap: 2 },
   );

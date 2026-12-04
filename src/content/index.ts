@@ -6,6 +6,7 @@ import type { Content } from './types.ts';
 export const phone = '+37455084463';
 export const email = 'work@piterov.xyz';
 export const github = 'https://github.com/piterovxyz';
+export const telegram = 'https://t.me/piterovxyz';
 
 export const content: Record<Lang, Content> = { en, ru };
 
