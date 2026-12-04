@@ -104,10 +104,10 @@ export const en: Content = {
   repoLabel: 'Repository:',
   projects: [
     {
-      name: 'Swarden',
+      name: 'swdn',
       status: 'In progress',
       text: 'Linux server monitoring in TypeScript on Node.js with no runtime dependencies. It reads CPU and memory from /proc and streams them over SSE. Tests run on node:test, and GitHub Actions publishes multi-arch Docker images (amd64, arm64) to GHCR. The web UI is built with React and Vite.',
-      repo: repos.swarden,
+      repo: repos.swdn,
     },
     {
       name: 'piterov.xyz',

@@ -147,6 +147,19 @@ function renderCv(JsPdfClass: typeof JsPdf, t: Content, lang: Lang, fonts: Fonts
   heading(t.headings.about);
   write(t.about);
 
+  const projectHeight = (text: string) => bodyLine * (2 + linesOf(text).length) + 2 * spacing;
+  heading(t.headings.projects, projectHeight(t.projects[0]?.text ?? ''));
+  t.projects.forEach((project, index) => {
+    if (index > 0) {
+      ensureSpace(spacing + projectHeight(project.text));
+      y += spacing;
+    }
+    const url = `https://${project.repo}`;
+    write(`${project.name} | ${project.status}`, { bold: true, gap: 0.5 });
+    write(project.text, { gap: 0.5 });
+    writeSegments([{ text: t.repoLabel }, { text: url, url }], { separator: ' ' });
+  });
+
   heading(t.headings.skills);
   for (const skill of t.skills) write(`${skill.label}: ${skill.items}`, { gap: 0.5 });
 
@@ -166,19 +179,6 @@ function renderCv(JsPdfClass: typeof JsPdf, t: Content, lang: Lang, fonts: Fonts
     );
     for (const bullet of job.bullets) write(`• ${bullet}`, { indent: 4, gap: 0.5 });
   }
-
-  const projectHeight = (text: string) => bodyLine * (2 + linesOf(text).length) + 2 * spacing;
-  heading(t.headings.projects, projectHeight(t.projects[0]?.text ?? ''));
-  t.projects.forEach((project, index) => {
-    if (index > 0) {
-      ensureSpace(spacing + projectHeight(project.text));
-      y += spacing;
-    }
-    const url = `https://${project.repo}`;
-    write(`${project.name} | ${project.status}`, { bold: true, gap: 0.5 });
-    write(project.text, { gap: 0.5 });
-    writeSegments([{ text: t.repoLabel }, { text: url, url }], { separator: ' ' });
-  });
 
   if (t.education.length > 0) {
     heading(t.headings.education);

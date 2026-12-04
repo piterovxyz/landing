@@ -3,6 +3,6 @@ export const siteUrl = 'https://piterov.xyz';
 export const experienceYears: number = 4;
 
 export const repos = {
-  swarden: 'github.com/piterovxyz/swarden',
+  swdn: 'github.com/piterovxyz/swdn',
   landing: 'github.com/piterovxyz/landing',
 };

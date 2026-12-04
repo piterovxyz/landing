@@ -47,36 +47,6 @@ export function App({ initialLang }: { initialLang: Lang }) {
           </button>
         </Hero>
 
-        <section className="section" aria-labelledby="experience">
-          <h2 id="experience" className="section-title">
-            {t.headings.experience}
-          </h2>
-          <div className="entries">
-            {t.jobs.map((job) => (
-              <article key={job.company} className="entry">
-                <p className="key">
-                  <span className="key-main">{job.period}</span>
-                  <span>{job.title}</span>
-                </p>
-                <div>
-                  <h3 className="entry-title">
-                    <a href={job.url} target="_blank" rel="noopener noreferrer">
-                      {job.company}
-                    </a>{' '}
-                    <span className="entry-note">{job.description}</span>
-                  </h3>
-                  {job.results && <Results t={t} results={job.results} />}
-                  <ul className="bullets">
-                    {job.bullets.map((bullet) => (
-                      <li key={bullet}>{bullet}</li>
-                    ))}
-                  </ul>
-                </div>
-              </article>
-            ))}
-          </div>
-        </section>
-
         <section className="section" aria-labelledby="projects">
           <h2 id="projects" className="section-title">
             {t.headings.projects}
@@ -112,6 +82,36 @@ export function App({ initialLang }: { initialLang: Lang }) {
               </div>
             ))}
           </dl>
+        </section>
+
+        <section className="section" aria-labelledby="experience">
+          <h2 id="experience" className="section-title">
+            {t.headings.experience}
+          </h2>
+          <div className="entries">
+            {t.jobs.map((job) => (
+              <article key={job.company} className="entry">
+                <p className="key">
+                  <span className="key-main">{job.period}</span>
+                  <span>{job.title}</span>
+                </p>
+                <div>
+                  <h3 className="entry-title">
+                    <a href={job.url} target="_blank" rel="noopener noreferrer">
+                      {job.company}
+                    </a>{' '}
+                    <span className="entry-note">{job.description}</span>
+                  </h3>
+                  {job.results && <Results t={t} results={job.results} />}
+                  <ul className="bullets">
+                    {job.bullets.map((bullet) => (
+                      <li key={bullet}>{bullet}</li>
+                    ))}
+                  </ul>
+                </div>
+              </article>
+            ))}
+          </div>
         </section>
 
         {t.education.length > 0 && (
