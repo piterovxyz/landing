@@ -1,8 +1,8 @@
 import { StrictMode } from 'react';
 import { createRoot, hydrateRoot } from 'react-dom/client';
-import { App } from './App.tsx';
-import { defaultLang, isLang } from './i18n.ts';
-import { UnderConstruction } from './UnderConstruction.tsx';
+import { defaultLang, isLang } from './lib/i18n.ts';
+import { Resume } from './pages/Resume.tsx';
+import { UnderConstruction } from './pages/UnderConstruction.tsx';
 import '@fontsource-variable/golos-text';
 import './index.css';
 
@@ -21,7 +21,7 @@ if (container) {
   } else {
     const app = (
       <StrictMode>
-        <App initialLang={initialLang} />
+        <Resume initialLang={initialLang} />
       </StrictMode>
     );
     if (container.hasChildNodes()) hydrateRoot(container, app);

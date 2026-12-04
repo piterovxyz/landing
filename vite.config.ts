@@ -4,8 +4,8 @@ import { createElement } from 'react';
 import { renderToString } from 'react-dom/server';
 import { createServer, defineConfig, type Plugin, type ResolvedConfig } from 'vite';
 import { UNDER_CONSTRUCTION } from './src/config.ts';
-import { defaultLang, type Lang, langFromPath, langPath, languages } from './src/i18n.ts';
-import { headTags, sitemap } from './src/seo.ts';
+import { defaultLang, type Lang, langFromPath, langPath, languages } from './src/lib/i18n.ts';
+import { headTags, sitemap } from './src/lib/seo.ts';
 
 const HEAD_SLOT = /^([ \t]*)<!--app-head-->\n/m;
 
@@ -64,9 +64,9 @@ function site(): Plugin {
           logLevel: 'error',
         });
         try {
-          const { App } = await server.ssrLoadModule('/src/App.tsx');
+          const { Resume } = await server.ssrLoadModule('/src/pages/Resume.tsx');
           for (const lang of languages) {
-            const markup = renderToString(createElement(App, { initialLang: lang }));
+            const markup = renderToString(createElement(Resume, { initialLang: lang }));
             const preloads = markup.match(/^(?:<link [^>]*\/>)*/)?.[0] ?? '';
             const body = markup.slice(preloads.length);
             pages.set(

@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
-import { email, github, phone } from './content.ts';
-import type { Content } from './types.ts';
+import { email, github, phone } from '../content/index.ts';
+import type { Content } from '../content/types.ts';
 
 export function Hero({ t, children }: { t: Content; children?: ReactNode }) {
   return (

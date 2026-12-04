@@ -1,4 +1,4 @@
-import { type Lang, languages } from './i18n.ts';
+import { type Lang, languages } from '../lib/i18n.ts';
 import { type ThemeLabels, ThemeToggle } from './ThemeToggle.tsx';
 
 export function UtilityBar({

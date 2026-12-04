@@ -1,12 +1,12 @@
 import { useEffect, useState } from 'react';
-import { content, type Lang, pageTitle } from './content.ts';
-import { generateCvPdf } from './cv-pdf.ts';
-import { LANG_STORAGE_KEY, langPath } from './i18n.ts';
-import { Hero } from './Profile.tsx';
-import { Results } from './Results.tsx';
-import { UtilityBar } from './UtilityBar.tsx';
+import { Hero } from '../components/Hero.tsx';
+import { Results } from '../components/Results.tsx';
+import { UtilityBar } from '../components/UtilityBar.tsx';
+import { content, type Lang, pageTitle } from '../content/index.ts';
+import { generateCvPdf } from '../lib/cv-pdf.ts';
+import { LANG_STORAGE_KEY, langPath } from '../lib/i18n.ts';
 
-export function App({ initialLang }: { initialLang: Lang }) {
+export function Resume({ initialLang }: { initialLang: Lang }) {
   const [lang, setLang] = useState(initialLang);
   const [pdfBusy, setPdfBusy] = useState(false);
   const t = content[lang];

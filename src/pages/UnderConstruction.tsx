@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
-import { BuildAnimation } from './BuildAnimation.tsx';
-import type { Lang } from './i18n.ts';
-import { UtilityBar } from './UtilityBar.tsx';
+import { BuildAnimation } from '../components/BuildAnimation.tsx';
+import { UtilityBar } from '../components/UtilityBar.tsx';
+import type { Lang } from '../lib/i18n.ts';
 
 const copy: Record<
   Lang,

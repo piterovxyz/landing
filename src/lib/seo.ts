@@ -1,5 +1,5 @@
-import { content, email, github, pageTitle, skillList } from './content.ts';
-import { siteUrl } from './facts.ts';
+import { siteUrl } from '../content/facts.ts';
+import { content, email, github, pageTitle, skillList } from '../content/index.ts';
 import { defaultLang, LANG_STORAGE_KEY, type Lang, langPath, languages } from './i18n.ts';
 
 const ogLocale: Record<Lang, string> = { en: 'en_US', ru: 'ru_RU' };

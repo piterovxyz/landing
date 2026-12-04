@@ -24,9 +24,9 @@ npm run dev
 
 ## content
 
-- `src/en.ts`, `src/ru.ts`: resume text
-- `src/content.ts`: contacts
-- `src/facts.ts`: site url and years of experience
+- `src/content/en.ts`, `src/content/ru.ts`: resume text
+- `src/content/index.ts`: contacts
+- `src/content/facts.ts`: site url, years of experience and repo links
 
 english is served at `/`, russian at `/ru/`. head tags, json-ld and the sitemap are generated from the content.
 

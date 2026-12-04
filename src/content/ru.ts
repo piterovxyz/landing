@@ -105,10 +105,10 @@ export const ru: Content = {
   repoLabel: 'Репозиторий:',
   projects: [
     {
-      name: 'Swarden',
+      name: 'swdn',
       status: 'В разработке',
       text: 'Мониторинг Linux-серверов на TypeScript и Node.js без runtime-зависимостей. Читает CPU и память из /proc и отдаёт их по SSE. Тесты написаны на node:test, а GitHub Actions публикует мультиархитектурные Docker-образы (amd64, arm64) в GHCR. Веб-интерфейс сделан на React и Vite.',
-      repo: repos.swarden,
+      repo: repos.swdn,
     },
     {
       name: 'piterov.xyz',

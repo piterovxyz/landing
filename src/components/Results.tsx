@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import type { Content, Result } from './types.ts';
+import type { Content, Result } from '../content/types.ts';
 
 export function Results({ t, results }: { t: Content; results: Result[] }) {
   const ref = useRef<HTMLUListElement>(null);
