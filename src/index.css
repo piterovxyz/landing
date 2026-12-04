@@ -1,0 +1,102 @@
+:root {
+  --bg: light-dark(#f6f7f9, #0d1527);
+  --ink: light-dark(#161a22, #e7ebf3);
+  --ink-2: light-dark(#434a58, #b6c0d3);
+  --muted: light-dark(#646b7a, #8b97ae);
+  --rule: light-dark(#d6dbe3, #24304f);
+  --accent: light-dark(#1e3a8a, #a9c0f7);
+  --on-accent: light-dark(#ffffff, #0d1527);
+  --bar-before: light-dark(#c4cbd9, #34436a);
+
+  --font: "Golos Text Variable", ui-sans-serif, system-ui, sans-serif;
+  --key: 10rem;
+  --gap: 2rem;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  color-scheme: light dark;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 100%;
+  line-height: 1.55;
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  background: var(--bg);
+}
+
+h1,
+h2,
+h3 {
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+ul {
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--rule);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  transition: text-decoration-color 0.15s;
+}
+
+a:hover {
+  text-decoration-color: currentColor;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.strong {
+  font-weight: 600;
+}
