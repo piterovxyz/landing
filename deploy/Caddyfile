@@ -1,0 +1,5 @@
+piterov.xyz {
+	root * /var/www/piterov.xyz
+	encode zstd gzip
+	file_server
+}
