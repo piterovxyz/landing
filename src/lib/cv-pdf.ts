@@ -1,6 +1,7 @@
 import type { jsPDF as JsPdf } from 'jspdf';
-import { email, github, type Lang, pageTitle, phone, skillList } from '../content/index.ts';
+import { email, github, pageTitle, phone, skillList } from '../content/index.ts';
 import type { Content } from '../content/types.ts';
+import type { Lang } from './i18n.ts';
 
 async function loadFont(url: string) {
   const bytes = new Uint8Array(await (await fetch(url)).arrayBuffer());

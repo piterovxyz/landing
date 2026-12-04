@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react';
-import { Hero } from '../components/Hero.tsx';
-import { Results } from '../components/Results.tsx';
-import { UtilityBar } from '../components/UtilityBar.tsx';
-import { content, type Lang, pageTitle } from '../content/index.ts';
-import { generateCvPdf } from '../lib/cv-pdf.ts';
-import { LANG_STORAGE_KEY, langPath } from '../lib/i18n.ts';
+import { Hero } from './components/Hero.tsx';
+import { Results } from './components/Results.tsx';
+import { UtilityBar } from './components/UtilityBar.tsx';
+import { content, pageTitle } from './content/index.ts';
+import { generateCvPdf } from './lib/cv-pdf.ts';
+import { LANG_STORAGE_KEY, type Lang, langPath } from './lib/i18n.ts';
 
 export function Resume({ initialLang }: { initialLang: Lang }) {
   const [lang, setLang] = useState(initialLang);
@@ -38,7 +38,7 @@ export function Resume({ initialLang }: { initialLang: Lang }) {
 
   return (
     <div className="page">
-      <UtilityBar labels={t} lang={lang} onLang={changeLang} />
+      <UtilityBar t={t} lang={lang} onLang={changeLang} />
 
       <main className="sections">
         <Hero t={t}>

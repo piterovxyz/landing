@@ -1,3 +1,5 @@
+import type { Content } from '../content/types.ts';
+
 const STORAGE_KEY = 'theme';
 
 function toggleTheme() {
@@ -8,8 +10,6 @@ function toggleTheme() {
     localStorage.setItem(STORAGE_KEY, next);
   } catch {}
 }
-
-export type ThemeLabels = { themeDark: string; themeLight: string };
 
 function MoonIcon() {
   return (
@@ -28,16 +28,16 @@ function SunIcon() {
   );
 }
 
-export function ThemeToggle({ labels }: { labels: ThemeLabels }) {
+export function ThemeToggle({ t }: { t: Content }) {
   return (
     <button type="button" className="theme-button" onClick={toggleTheme}>
-      <span className="theme-to-dark" title={labels.themeDark}>
+      <span className="theme-to-dark" title={t.themeDark}>
         <MoonIcon />
-        <span className="visually-hidden">{labels.themeDark}</span>
+        <span className="visually-hidden">{t.themeDark}</span>
       </span>
-      <span className="theme-to-light" title={labels.themeLight}>
+      <span className="theme-to-light" title={t.themeLight}>
         <SunIcon />
-        <span className="visually-hidden">{labels.themeLight}</span>
+        <span className="visually-hidden">{t.themeLight}</span>
       </span>
     </button>
   );

@@ -30,10 +30,6 @@ npm run dev
 
 english is served at `/`, russian at `/ru/`. head tags, json-ld and the sitemap are generated from the content.
 
-## under construction
-
-set `UNDER_CONSTRUCTION` in `src/config.ts` to `true` to build a noindex stub instead of the resume.
-
 ## deploy
 
 every push to `main` builds the site and rsyncs `dist/` to the server, see `.github/workflows/deploy.yml`.

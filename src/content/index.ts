@@ -3,8 +3,6 @@ import { en } from './en.ts';
 import { ru } from './ru.ts';
 import type { Content } from './types.ts';
 
-export type { Lang } from '../lib/i18n.ts';
-
 export const phone = '+37455084463';
 export const email = 'work@piterov.xyz';
 export const github = 'https://github.com/piterovxyz';
