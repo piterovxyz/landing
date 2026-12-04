@@ -423,3 +423,32 @@ img {
     width: 100%;
   }
 }
+
+.uc {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+.uc-main {
+  flex: 1;
+  align-content: center;
+  padding-block: 2rem 4rem;
+}
+
+.uc-content {
+  width: min(100%, 32rem);
+  margin-inline: auto;
+}
+
+.uc-heading {
+  font-size: 2.25rem;
+  line-height: 1.05;
+  font-weight: 650;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.uc-heading + .lead {
+  margin-top: 1rem;
+}
