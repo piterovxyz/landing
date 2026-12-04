@@ -206,3 +206,93 @@ img {
     margin-bottom: 1rem;
   }
 }
+
+.hero {
+  row-gap: 1.25rem;
+  align-items: start;
+}
+
+.avatar {
+  width: 4.5rem;
+  height: 4.5rem;
+  border-radius: 0.25rem;
+  object-fit: cover;
+  object-position: 50% 20%;
+}
+
+.name {
+  font-size: 2.25rem;
+  line-height: 1.05;
+  font-weight: 650;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.role {
+  margin-top: 0.5rem;
+  font-size: 1.3125rem;
+  line-height: 1.3;
+  font-weight: 500;
+  color: var(--accent);
+}
+
+.lead {
+  margin-top: 1.25rem;
+  max-width: 34rem;
+  font-size: 1.125rem;
+  line-height: 1.55;
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+
+.contacts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem 1.25rem;
+  margin-top: 1.25rem;
+  font-size: 0.9375rem;
+}
+
+.contact-place {
+  color: var(--muted);
+  flex-basis: 100%;
+}
+
+.pdf-button {
+  margin-top: 1.75rem;
+  padding: 0.625rem 1rem;
+  border: 1px solid var(--accent);
+  border-radius: 0.25rem;
+  color: var(--accent);
+  font-size: 0.9375rem;
+  font-weight: 550;
+  line-height: 1.2;
+  transition:
+    background-color 0.15s,
+    color 0.15s;
+}
+
+.pdf-button:hover:not(:disabled) {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.pdf-button:disabled {
+  cursor: progress;
+  opacity: 0.65;
+}
+
+@media (min-width: 50rem) {
+  .hero {
+    padding-block: 2rem 1rem;
+  }
+
+  .avatar {
+    width: var(--key);
+    height: var(--key);
+  }
+
+  .name {
+    font-size: 3.5rem;
+  }
+}
