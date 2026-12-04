@@ -312,8 +312,8 @@ img {
   padding-top: clamp(3.5rem, 10vh, 6.5rem);
 }
 
-.scene-tight {
-  padding-top: clamp(3rem, 7vh, 4.5rem);
+.scene-last {
+  padding-bottom: clamp(3.5rem, 10vh, 6.5rem);
 }
 
 .scene-close {
@@ -327,6 +327,7 @@ img {
 .scene-cmd {
   font-size: 0.8125rem;
   color: var(--muted);
+  margin-bottom: 0.75rem;
 }
 
 .scene-title {
@@ -371,19 +372,6 @@ img {
 
 .pane-body {
   padding: 1.25rem;
-}
-
-.badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.badge-dot {
-  width: 0.5rem;
-  height: 0.5rem;
-  border-radius: 50%;
-  background: var(--muted);
 }
 
 .button {
@@ -1056,5 +1044,22 @@ img {
 
   .bench-pinned > .pane {
     position: static;
+  }
+}
+
+.career-grid .scene-last {
+  padding-bottom: 0;
+}
+
+.career-grid {
+  display: grid;
+  gap: 0;
+  align-items: start;
+}
+
+@media (min-width: 64rem) {
+  .career-grid {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    column-gap: clamp(2rem, 4vw, 3.5rem);
   }
 }

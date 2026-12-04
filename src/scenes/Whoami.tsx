@@ -43,10 +43,10 @@ export function Whoami({
           <pre className="source">{excerpt(sources[lang])}</pre>
         </Pane>
 
-        <Pane className="plane plane-mid" title="zsh" meta="piterov@xyz">
+        <Pane className="plane plane-mid" title="zsh" meta="work@piterov.xyz">
           <p className="prompt-line" aria-hidden="true">
-            <span className="prompt-user">piterov@xyz</span> <span className="prompt-path">~</span>{' '}
-            <span className="sign">$</span> whoami
+            <span className="prompt-user">work@piterov.xyz</span>{' '}
+            <span className="prompt-path">~</span> <span className="sign">$</span> whoami
           </p>
           <h1 id="whoami-title" className="hero-name">
             {t.name}

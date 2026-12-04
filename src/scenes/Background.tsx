@@ -3,13 +3,8 @@ import type { Content } from '../content/types.ts';
 
 export function Background({ t }: { t: Content }) {
   return (
-    <section
-      id="education"
-      className="scene scene-tight"
-      data-sc-act="flow"
-      aria-labelledby="education-title"
-    >
-      <p className="scene-cmd" aria-hidden="true">
+    <section id="education" className="scene" data-sc-act="flow" aria-labelledby="education-title">
+      <p className="scene-cmd scene-head" aria-hidden="true">
         <span className="sign">$</span> cat .env
       </p>
       <Pane className="env" title=".env">

@@ -17,17 +17,7 @@ export function Projects({ t }: { t: Content }) {
         {t.projects.map((project) => {
           const slug = project.repo.split('/').pop() ?? project.name;
           const readme = (
-            <Pane
-              key={project.repo}
-              className="readme"
-              title={`${slug}/README.md`}
-              meta={
-                <span className="badge">
-                  <span className="badge-dot" aria-hidden="true" />
-                  {project.status}
-                </span>
-              }
-            >
+            <Pane key={project.repo} className="readme" title={`${slug}/README.md`}>
               <h3 className="readme-title">
                 <span className="sign" aria-hidden="true">
                   #{' '}

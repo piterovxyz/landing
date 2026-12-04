@@ -9,7 +9,7 @@ type Entry = { id: number; command: string; lines: Line[] };
 function Prompt() {
   return (
     <span className="prompt" aria-hidden="true">
-      <span className="prompt-user">piterov@xyz</span> <span className="prompt-path">~</span>{' '}
+      <span className="prompt-user">work@piterov.xyz</span> <span className="prompt-path">~</span>{' '}
       <span className="sign">$</span>
     </span>
   );

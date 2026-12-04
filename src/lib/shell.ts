@@ -7,8 +7,6 @@ export const sections = [
   { id: 'projects', file: 'projects/' },
   { id: 'skills', file: 'skills.ts' },
   { id: 'experience', file: 'experience.log' },
-  { id: 'education', file: 'education.env' },
-  { id: 'contact', file: 'contact.sh' },
 ] as const;
 
 export type SectionId = (typeof sections)[number]['id'];

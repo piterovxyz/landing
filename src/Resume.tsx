@@ -1,14 +1,12 @@
 import { useEffect, useState } from 'react';
 import { StatusBar } from './components/StatusBar.tsx';
 import { TabBar } from './components/TabBar.tsx';
-import { toggleTheme } from './components/ThemeToggle.tsx';
 import { content, pageTitle } from './content/index.ts';
 import { generateCvPdf } from './lib/cv-pdf.ts';
 import { LANG_STORAGE_KEY, type Lang, langPath } from './lib/i18n.ts';
-import { onScrollFrame, prefersReducedMotion } from './lib/scroll.ts';
-import { type Effect, type SectionId, sections } from './lib/shell.ts';
+import { onScrollFrame } from './lib/scroll.ts';
+import { type SectionId, sections } from './lib/shell.ts';
 import { Background } from './scenes/Background.tsx';
-import { Contact } from './scenes/Contact.tsx';
 import { Experience } from './scenes/Experience.tsx';
 import { Projects } from './scenes/Projects.tsx';
 import { Skills } from './scenes/Skills.tsx';
@@ -34,7 +32,6 @@ export function Resume({ initialLang }: { initialLang: Lang }) {
         if (element && element.getBoundingClientRect().top <= viewportHeight * 0.4)
           current = section.id;
       }
-      if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) current = 'contact';
       setActive(current);
     });
   }, []);
@@ -59,32 +56,6 @@ export function Resume({ initialLang }: { initialLang: Lang }) {
     }
   }
 
-  function onEffect(effect: Effect) {
-    switch (effect.kind) {
-      case 'open':
-        if (effect.url.startsWith('mailto:')) location.href = effect.url;
-        else window.open(effect.url, '_blank', 'noopener');
-        break;
-      case 'scroll':
-        document.getElementById(effect.id)?.scrollIntoView({
-          behavior: prefersReducedMotion() ? 'auto' : 'smooth',
-          block: 'start',
-        });
-        break;
-      case 'lang':
-        changeLang(effect.lang);
-        break;
-      case 'theme':
-        toggleTheme();
-        break;
-      case 'pdf':
-        void downloadPdf();
-        break;
-      case 'clear':
-        break;
-    }
-  }
-
   return (
     <div className="app">
       <TabBar active={active} />
@@ -92,9 +63,10 @@ export function Resume({ initialLang }: { initialLang: Lang }) {
         <Whoami t={t} lang={lang} pdfBusy={pdfBusy} onPdf={downloadPdf} />
         <Projects t={t} />
         <Skills t={t} />
-        <Experience t={t} />
-        <Background t={t} />
-        <Contact t={t} onEffect={onEffect} />
+        <div className="career-grid scene-last">
+          <Experience t={t} />
+          <Background t={t} />
+        </div>
       </main>
       <StatusBar
         t={t}
