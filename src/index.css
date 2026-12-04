@@ -100,3 +100,66 @@ img {
 .strong {
   font-weight: 600;
 }
+
+.page {
+  max-width: calc(var(--key) + var(--gap) + 38rem + 2.5rem);
+  margin-inline: auto;
+  padding: 1.25rem 1rem 4rem;
+}
+
+.sections {
+  display: grid;
+  row-gap: 3.5rem;
+}
+
+.utility {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 1.5rem;
+  margin-bottom: 2.5rem;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.theme-button:hover,
+.lang-button:hover {
+  color: var(--ink);
+}
+
+.theme-button {
+  display: flex;
+  padding: 0.25rem;
+  margin: -0.25rem;
+}
+
+.theme-button > span {
+  display: flex;
+}
+
+.theme-icon {
+  width: 1.125rem;
+  height: 1.125rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+:root[data-theme="dark"] .theme-to-dark,
+:root:not([data-theme="dark"]) .theme-to-light {
+  display: none;
+}
+
+.lang-switch {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.lang-button[aria-pressed="true"] {
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
