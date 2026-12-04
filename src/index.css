@@ -353,3 +353,73 @@ img {
 .bullets li::marker {
   color: var(--muted);
 }
+
+.results {
+  display: grid;
+  row-gap: 1.25rem;
+  max-width: 32rem;
+  margin-top: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.result {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr);
+  align-items: center;
+  column-gap: 0.75rem;
+  row-gap: 0.25rem;
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.result-head {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  column-gap: 1rem;
+  color: var(--ink-2);
+}
+
+.result-change {
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.result-value {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
+.bar {
+  display: block;
+  height: 0.625rem;
+  min-width: 2px;
+  border-radius: 1px;
+}
+
+.bar-before {
+  width: 100%;
+  background: var(--bar-before);
+}
+
+.bar-after {
+  background: var(--accent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .js .bar-after {
+    animation: settle 1.4s cubic-bezier(0.22, 1, 0.36, 1) both paused;
+  }
+
+  .js .in-view .bar-after {
+    animation-play-state: running;
+  }
+}
+
+@keyframes settle {
+  from {
+    width: 100%;
+  }
+}
