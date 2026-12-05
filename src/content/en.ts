@@ -6,7 +6,7 @@ const years = `${experienceYears} ${experienceYears === 1 ? 'year' : 'years'}`;
 export const en: Content = {
   name: 'Artur Piterov',
   title: 'Backend Developer',
-  description: `Backend developer in Yerevan, Armenia, moving to TypeScript and Node.js. ${years} of commercial experience with Go and PHP: microservices, Kafka, RabbitMQ, gRPC, PostgreSQL, ClickHouse, Redis. Open to remote work and relocation.`,
+  description: `Backend developer in Yerevan, Armenia, moving to TypeScript and Node.js. ${years} of commercial backend experience: microservices, Kafka, RabbitMQ, gRPC, PostgreSQL, ClickHouse, Redis. Open to remote work and relocation.`,
   location: 'Yerevan, Armenia (UTC+4)',
   downloadPdf: 'Download CV (PDF)',
   generatingPdf: 'Preparing PDF…',
@@ -23,17 +23,15 @@ export const en: Content = {
     languages: 'Languages',
     contact: 'Contact',
   },
-  about: `Backend developer with ${years} of commercial experience in Go and PHP: microservices, integrations, sync and database performance. Now moving to TypeScript and Node.js. Open to remote work and relocation.`,
+  about: `Backend developer with ${years} of commercial experience: microservices, integrations, sync and database performance. Now moving to TypeScript and Node.js. Open to remote work and relocation.`,
   skills: [
-    { label: 'Languages', items: 'TypeScript, Go, PHP, SQL, Rust' },
-    { label: 'Node.js & Web', items: 'Node.js (HTTP, SSE, node:test), React, Vite, Biome' },
+    { label: 'Languages', items: 'TypeScript, Go, SQL' },
+    {
+      label: 'Node.js & Web',
+      items: 'NestJS, Fastify, Hono, Zod, React, Vite, Biome, Vitest, node:test',
+    },
     { label: 'Messaging & Streaming', items: 'Kafka, RabbitMQ' },
     { label: 'Databases', items: 'MySQL, PostgreSQL, ClickHouse, Redis' },
-    {
-      label: 'APIs & Architecture',
-      items:
-        'Microservices, REST APIs, gRPC, webhooks, idempotency, transactional outbox, retries with backoff, monolith-to-microservices migration',
-    },
     {
       label: 'DevOps & Monitoring',
       items:
@@ -50,7 +48,7 @@ export const en: Content = {
       bullets: [
         'Designed and launched 2 Go microservices from scratch: loyalty points for bank customers (Private Banking). Maintain 2 other microservices: the schedule service and YClients sync.',
         'Protected points accrual from duplicates and failures with idempotent processing, a transactional outbox (MySQL → Kafka) and retries with exponential backoff.',
-        'Worked in the existing stack, with gRPC between services, RabbitMQ to the Laravel monolith and Kafka for event history, on MySQL, ClickHouse, Redis and Docker.',
+        'Worked in the existing stack, with gRPC between services, RabbitMQ to the monolith and Kafka for event history, on MySQL, ClickHouse, Redis and Docker.',
         'Optimized schedule sync: batch loading instead of N+1 queries, parallel YClients API calls within its rate limits. 180 s → 3 s (60x), 4 GB → 10 MB RAM (400x).',
         'Wrote table-driven unit tests with mocks; set up GitLab CI/CD with linting, tests and production deploys.',
         'Set up monitoring with Prometheus metrics, Grafana dashboards and Sentry error alerts.',
@@ -79,7 +77,7 @@ export const en: Content = {
       period: 'January 2024 – April 2025',
       bullets: [
         'Maintained a Go microservice for analytics and client event tracking: optimized ClickHouse queries, added several API endpoints.',
-        'Refactored legacy modules from PHP 5 to PHP 8 and removed bottlenecks: average analytics sync 4 → 1.5 min (~2.7x).',
+        'Refactored legacy modules and removed bottlenecks: average analytics sync 4 → 1.5 min (~2.7x).',
         'Maintained two-way integrations with ~50 analytics, ad and CRM platforms (REST APIs, webhooks).',
       ],
       results: [
@@ -97,9 +95,7 @@ export const en: Content = {
       description: 'Web development studio',
       url: 'https://oxem.dev',
       period: 'December 2022 – December 2023',
-      bullets: [
-        'Designed database schemas (MySQL, PostgreSQL) and built APIs for the frontend (PHP / Laravel).',
-      ],
+      bullets: ['Designed database schemas (MySQL, PostgreSQL) and built APIs for the frontend.'],
     },
   ],
   repoLabel: 'Repository:',
@@ -125,7 +121,7 @@ export const en: Content = {
     },
   ],
   spokenLanguages: [
-    { label: 'English', level: 'B1 (Intermediate)' },
+    { label: 'English', level: 'B2 (Upper-Intermediate)' },
     { label: 'Russian', level: 'Native' },
   ],
   ui: {

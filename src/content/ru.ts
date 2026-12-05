@@ -7,7 +7,7 @@ const years = `${experienceYears} ${yearWord[new Intl.PluralRules('ru').select(e
 export const ru: Content = {
   name: 'Артур Питеров',
   title: 'Backend Developer',
-  description: `Backend-разработчик в Ереване, перехожу на TypeScript и Node.js. ${years} коммерческого опыта на Go и PHP: микросервисы, Kafka, RabbitMQ, gRPC, PostgreSQL, ClickHouse, Redis. Рассматриваю удалённую работу и релокацию.`,
+  description: `Backend-разработчик в Ереване, перехожу на TypeScript и Node.js. ${years} коммерческого опыта в backend-разработке: микросервисы, Kafka, RabbitMQ, gRPC, PostgreSQL, ClickHouse, Redis. Рассматриваю удалённую работу и релокацию.`,
   location: 'Ереван, Армения (UTC+4)',
   downloadPdf: 'Скачать резюме (PDF)',
   generatingPdf: 'Готовлю PDF…',
@@ -24,17 +24,15 @@ export const ru: Content = {
     languages: 'Языки',
     contact: 'Контакты',
   },
-  about: `Backend-разработчик, ${years} коммерческого опыта на Go и PHP: микросервисы, интеграции, производительность синхронизаций и БД. Сейчас перехожу на TypeScript и Node.js. Рассматриваю удалённую работу и релокацию.`,
+  about: `Backend-разработчик, ${years} коммерческого опыта: микросервисы, интеграции, производительность синхронизаций и БД. Сейчас перехожу на TypeScript и Node.js. Рассматриваю удалённую работу и релокацию.`,
   skills: [
-    { label: 'Языки', items: 'TypeScript, Go, PHP, SQL, Rust' },
-    { label: 'Node.js и веб', items: 'Node.js (HTTP, SSE, node:test), React, Vite, Biome' },
+    { label: 'Языки', items: 'TypeScript, Go, SQL' },
+    {
+      label: 'Node.js и веб',
+      items: 'NestJS, Fastify, Hono, Zod, React, Vite, Biome, Vitest, node:test',
+    },
     { label: 'Брокеры сообщений и стриминг', items: 'Kafka, RabbitMQ' },
     { label: 'Базы данных', items: 'MySQL, PostgreSQL, ClickHouse, Redis' },
-    {
-      label: 'API и архитектура',
-      items:
-        'Микросервисы, REST API, gRPC, вебхуки, идемпотентность, transactional outbox, ретраи с backoff, перенос монолита в микросервисы',
-    },
     {
       label: 'DevOps и мониторинг',
       items:
@@ -51,7 +49,7 @@ export const ru: Content = {
       bullets: [
         'Спроектировал и запустил с нуля 2 микросервиса на Go: начисление баллов клиентам банков (Private Banking). Поддерживаю 2 других микросервиса: сервис расписания и синхронизация с YClients.',
         'Защитил начисление баллов от дублей и сбоев с помощью идемпотентной обработки, transactional outbox (MySQL → Kafka) и ретраев с экспоненциальным backoff.',
-        'Работал в существующем стеке с gRPC между сервисами, RabbitMQ для связи с монолитом на Laravel и Kafka для истории событий, на MySQL, ClickHouse, Redis и Docker.',
+        'Работал в существующем стеке с gRPC между сервисами, RabbitMQ для связи с монолитом и Kafka для истории событий, на MySQL, ClickHouse, Redis и Docker.',
         'Оптимизировал синхронизацию расписания: batch-загрузка вместо N+1-запросов, параллельные вызовы YClients API в пределах их rate limit. 180 с → 3 с (в 60 раз), 4 ГБ → 10 МБ памяти (в 400 раз).',
         'Писал табличные юнит-тесты с моками; настроил GitLab CI/CD с линтерами, тестами и деплоем в прод.',
         'Настроил мониторинг на метриках Prometheus, дашбордах Grafana и алертах об ошибках в Sentry.',
@@ -80,7 +78,7 @@ export const ru: Content = {
       period: 'Январь 2024 – Апрель 2025',
       bullets: [
         'Поддерживал Go-микросервис аналитики и трекинга клиентских событий: оптимизировал запросы к ClickHouse, добавил несколько API-эндпоинтов.',
-        'Отрефакторил легаси-модули с PHP 5 на PHP 8 и устранил узкие места: синхронизация аналитики в среднем 4 → 1,5 мин (в ~2,7 раза).',
+        'Отрефакторил легаси-модули и устранил узкие места: синхронизация аналитики в среднем 4 → 1,5 мин (в ~2,7 раза).',
         'Поддерживал двусторонние интеграции с ~50 аналитическими, рекламными и CRM-системами (REST API, вебхуки).',
       ],
       results: [
@@ -98,9 +96,7 @@ export const ru: Content = {
       description: 'Веб-студия',
       url: 'https://oxem.dev',
       period: 'Декабрь 2022 – Декабрь 2023',
-      bullets: [
-        'Проектировал схемы БД (MySQL, PostgreSQL) и разрабатывал API для фронтенда (PHP / Laravel).',
-      ],
+      bullets: ['Проектировал схемы БД (MySQL, PostgreSQL) и разрабатывал API для фронтенда.'],
     },
   ],
   repoLabel: 'Репозиторий:',
@@ -126,7 +122,7 @@ export const ru: Content = {
     },
   ],
   spokenLanguages: [
-    { label: 'Английский', level: 'B1 (Intermediate)' },
+    { label: 'Английский', level: 'B2 (Upper-Intermediate)' },
     { label: 'Русский', level: 'Родной' },
   ],
   ui: {
