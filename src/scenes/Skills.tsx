@@ -78,7 +78,7 @@ export function Skills({ t }: { t: Content }) {
   const lines = codeLines(t);
 
   return (
-    <section id="skills" className="scene" data-sc-act="flow" aria-labelledby="skills-title">
+    <section id="skills" className="scene scene-last" data-sc-act="flow" aria-labelledby="skills-title">
       <SceneHead id="skills-title" command="cat skills.ts" title={t.headings.skills} />
       <Pane className="editor" title="skills.ts" meta="TypeScript">
         <pre className="code">

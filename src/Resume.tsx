@@ -61,14 +61,14 @@ export function Resume({ initialLang }: { initialLang: Lang }) {
       <TabBar active={active} />
       <main className="scenes">
         <Whoami t={t} lang={lang} pdfBusy={pdfBusy} onPdf={downloadPdf} />
-        <Skills t={t} />
-        <div className="career-grid scene-last">
+        <div className="career-grid">
           <Experience t={t} />
           <div className="career-side">
             <Projects t={t} />
             <Background t={t} />
           </div>
         </div>
+        <Skills t={t} />
       </main>
       <StatusBar
         t={t}
