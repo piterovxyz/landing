@@ -1098,6 +1098,12 @@ img {
   font-size: 0.875rem;
 }
 
+@media (pointer: coarse) {
+  :root {
+    --status-h: 2.25rem;
+  }
+}
+
 @media (max-width: 47.99rem) {
   .status-branch,
   .status-path,
