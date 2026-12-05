@@ -1104,6 +1104,25 @@ img {
   .perf-load {
     display: none;
   }
+
+  .tabs-inner {
+    padding-inline: 0;
+  }
+
+  .tab {
+    flex: 1 0 auto;
+    justify-content: center;
+    padding-inline: 0.75rem;
+    font-size: 0.75rem;
+  }
+
+  .tab:first-child {
+    border-left: 0;
+  }
+
+  .tab:last-child {
+    border-right: 0;
+  }
 }
 
 @media (max-width: 23rem) {
