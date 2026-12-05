@@ -319,7 +319,7 @@ img {
 }
 
 .scene-last {
-  padding-top: 0;
+  padding-top: 2.5rem;
   padding-bottom: var(--scene-pad);
 }
 
