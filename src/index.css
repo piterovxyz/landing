@@ -597,12 +597,6 @@ img {
   gap: 1rem;
 }
 
-@media (min-width: 60rem) {
-  .project-live {
-    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
-  }
-}
-
 .ready [data-reveal] > * {
   transition:
     opacity 0.4s var(--ease),
@@ -1057,9 +1051,18 @@ img {
   align-items: start;
 }
 
+.career-side > .scene + .scene {
+  padding-top: 2.5rem;
+}
+
 @media (min-width: 64rem) {
   .career-grid {
     grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
     column-gap: clamp(2rem, 4vw, 3.5rem);
+  }
+
+  .career-grid .env-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.5rem;
   }
 }
