@@ -1123,6 +1123,22 @@ img {
   .tab:last-child {
     border-right: 0;
   }
+
+  .plane-mid .pane-meta {
+    display: none;
+  }
+
+  .plane-mid .prompt-line {
+    padding-right: 5.5rem;
+  }
+
+  .avatar-pane {
+    width: 5.5rem;
+  }
+
+  .hero-name {
+    padding-right: 5rem;
+  }
 }
 
 @media (max-width: 23rem) {
