@@ -34,6 +34,9 @@ export function Resume({ initialLang }: { initialLang: Lang }) {
         current = section.id;
         currentTop = top;
       }
+      if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) {
+        current = sections[sections.length - 1]?.id ?? current;
+      }
       setActive(current);
     });
   }, []);
