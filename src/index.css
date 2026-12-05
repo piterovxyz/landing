@@ -1139,6 +1139,15 @@ img {
   .hero-name {
     padding-right: 5rem;
   }
+
+  .split-tab:first-child,
+  .split-body > .code {
+    display: none;
+  }
+
+  .split-preview {
+    border-top: 0;
+  }
 }
 
 @media (max-width: 23rem) {
