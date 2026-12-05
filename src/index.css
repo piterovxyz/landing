@@ -313,6 +313,11 @@ img {
   padding-top: var(--scene-pad);
 }
 
+.scene:not(.hero),
+.career-grid {
+  scroll-margin-top: calc(-1 * var(--scene-pad));
+}
+
 .scene-last {
   padding-top: 0;
   padding-bottom: var(--scene-pad);
