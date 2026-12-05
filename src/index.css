@@ -658,11 +658,85 @@ img {
   text-wrap: pretty;
 }
 
-.editor .pane-body {
-  padding: 1rem 0;
+.split-bar,
+.split-body {
+  display: grid;
+}
+
+.split-bar {
+  grid-template-columns: minmax(0, 1fr) auto;
+  height: 2rem;
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--rule);
+  font-size: 0.75rem;
+}
+
+.split-tab {
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  padding-inline: 0.75rem;
+  color: var(--ink-2);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.split-preview {
+  border-top: 1px solid var(--rule);
+}
+
+@media (min-width: 64rem) {
+  .split-bar,
+  .split-body {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  }
+
+  .split-preview {
+    border-left: 1px solid var(--rule);
+  }
+
+  .split-preview {
+    border-top: 0;
+  }
+}
+
+.skill-table {
+  width: 100%;
+  height: 100%;
+  border-collapse: collapse;
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.skill-table th,
+.skill-table td {
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid var(--rule);
+  text-align: left;
+  vertical-align: top;
+}
+
+.skill-table :is(th, td) + :is(th, td) {
+  border-left: 1px solid var(--rule);
+}
+
+.skill-table thead th {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.skill-table tbody th {
+  width: 34%;
+  color: var(--ink-2);
+  font-weight: 500;
+}
+
+.skill-table tbody tr:last-child :is(th, td) {
+  border-bottom: 0;
 }
 
 .code {
+  padding-block: 1rem;
   overflow-x: auto;
   font-size: 0.8125rem;
   line-height: 1.75;
