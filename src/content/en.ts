@@ -23,7 +23,7 @@ export const en: Content = {
     languages: 'Languages',
     contact: 'Contact',
   },
-  about: `Backend developer with ${years} of commercial experience: microservices, integrations, sync and database performance. Now moving to TypeScript and Node.js. Open to remote work and relocation.`,
+  about: `Backend developer with ${years} of commercial experience: microservices, integrations, sync and database performance. Now actively writing TypeScript and Node.js. Open to remote work and relocation.`,
   skills: [
     { label: 'Languages', items: 'TypeScript, Go, SQL' },
     {
@@ -54,20 +54,6 @@ export const en: Content = {
         'Set up monitoring with Prometheus metrics, Grafana dashboards and Sentry error alerts.',
         'Built a component that assigns the nearest metro stations to each studio by coordinates, saving the product team ~10 hours of manual work per month.',
       ],
-      results: [
-        {
-          label: 'Schedule sync time',
-          before: { value: 180, text: '180 s' },
-          after: { value: 3, text: '3 s' },
-          change: '60× faster',
-        },
-        {
-          label: 'Schedule sync memory use',
-          before: { value: 4000, text: '4 GB' },
-          after: { value: 10, text: '10 MB' },
-          change: '400× less',
-        },
-      ],
     },
     {
       title: 'Backend Developer',
@@ -76,17 +62,9 @@ export const en: Content = {
       url: 'https://roistat.com',
       period: 'January 2024 – April 2025',
       bullets: [
-        'Maintained a Go microservice for analytics and client event tracking: optimized ClickHouse queries, added several API endpoints.',
+        'Maintained a service for analytics and client event tracking: optimized ClickHouse queries, added several API endpoints.',
         'Refactored legacy modules and removed bottlenecks: average analytics sync 4 → 1.5 min (~2.7x).',
-        'Maintained two-way integrations with ~50 analytics, ad and CRM platforms (REST APIs, webhooks).',
-      ],
-      results: [
-        {
-          label: 'Average analytics sync',
-          before: { value: 240, text: '4 min' },
-          after: { value: 90, text: '1.5 min' },
-          change: '~2.7× faster',
-        },
+        'Maintained and developed two-way integrations with ~50 analytics, ad and CRM platforms (TypeScript, REST APIs, webhooks).',
       ],
     },
     {
@@ -95,7 +73,10 @@ export const en: Content = {
       description: 'Web development studio',
       url: 'https://oxem.dev',
       period: 'December 2022 – December 2023',
-      bullets: ['Designed database schemas (MySQL, PostgreSQL) and built APIs for the frontend.'],
+      bullets: [
+        'Designed database schemas (MySQL, PostgreSQL) and built APIs for the frontend.',
+        'Built simple React frontends and made changes to existing ones.',
+      ],
     },
   ],
   repoLabel: 'Repository:',
@@ -103,13 +84,13 @@ export const en: Content = {
     {
       name: 'swdn',
       status: 'In progress',
-      text: 'Linux server monitoring in TypeScript on Node.js with no runtime dependencies. It reads CPU and memory from /proc and streams them over SSE. Tests run on node:test, and GitHub Actions publishes multi-arch Docker images (amd64, arm64) to GHCR. The web UI is built with React and Vite.',
+      text: 'Linux server monitoring in TypeScript on Node.js. It reads CPU and memory from /proc and streams them over SSE. Tests run on node:test, and GitHub Actions publishes Docker images to GHCR. The web UI is built with React.',
       repo: repos.swdn,
     },
     {
       name: 'piterov.xyz',
       status: 'Live',
-      text: 'Resume site built with React 19, strict TypeScript and Vite. The build prerenders a page for each language, which the client then hydrates, and generates meta tags, JSON-LD and the sitemap from the content. The browser builds the PDF CV with jsPDF. GitHub Actions deploys the site to a server behind Caddy.',
+      text: 'Resume site built with React 19 and strict TypeScript. The build prerenders a page for each language and generates meta tags, JSON-LD and the sitemap from the content. The browser builds the PDF CV with jsPDF. GitHub Actions deploys the site to a server behind Caddy.',
       repo: repos.landing,
     },
   ],
