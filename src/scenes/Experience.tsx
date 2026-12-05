@@ -5,12 +5,7 @@ const display = (url: string) => url.replace(/^https?:\/\//, '');
 
 export function Experience({ t }: { t: Content }) {
   return (
-    <section
-      id="experience"
-      className="scene"
-      data-sc-act="flow"
-      aria-labelledby="experience-title"
-    >
+    <section className="scene" data-sc-act="flow" aria-labelledby="experience-title">
       <SceneHead
         id="experience-title"
         command="git log --author=piterov"

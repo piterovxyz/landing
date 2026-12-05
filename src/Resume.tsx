@@ -27,10 +27,12 @@ export function Resume({ initialLang }: { initialLang: Lang }) {
     document.documentElement.classList.add('ready');
     return onScrollFrame((viewportHeight) => {
       let current: SectionId = 'whoami';
+      let currentTop = Number.NEGATIVE_INFINITY;
       for (const section of sections) {
-        const element = document.getElementById(section.id);
-        if (element && element.getBoundingClientRect().top <= viewportHeight * 0.4)
-          current = section.id;
+        const top = document.getElementById(section.id)?.getBoundingClientRect().top;
+        if (top === undefined || top > viewportHeight * 0.4 || top <= currentTop + 1) continue;
+        current = section.id;
+        currentTop = top;
       }
       setActive(current);
     });
@@ -61,7 +63,7 @@ export function Resume({ initialLang }: { initialLang: Lang }) {
       <TabBar active={active} />
       <main className="scenes">
         <Whoami t={t} lang={lang} pdfBusy={pdfBusy} onPdf={downloadPdf} />
-        <div className="career-grid">
+        <div id="experience" className="career-grid">
           <Experience t={t} />
           <div className="career-side">
             <Projects t={t} />

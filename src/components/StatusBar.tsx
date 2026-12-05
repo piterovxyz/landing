@@ -1,7 +1,7 @@
 import { telegram } from '../content/index.ts';
 import type { Content } from '../content/types.ts';
 import { type Lang, languages } from '../lib/i18n.ts';
-import { type SectionId, sections } from '../lib/shell.ts';
+import type { SectionId } from '../lib/shell.ts';
 import { PerfMeter } from './PerfMeter.tsx';
 import { ThemeToggle } from './ThemeToggle.tsx';
 
@@ -20,8 +20,6 @@ export function StatusBar({
   onLang: (lang: Lang) => void;
   onPdf: () => void;
 }) {
-  const file = sections.find((section) => section.id === active)?.file ?? '';
-
   return (
     <footer className="status">
       <div className="status-inner">
@@ -34,7 +32,7 @@ export function StatusBar({
           </svg>
           main
         </span>
-        <span className="status-item status-path">~/piterov/{file}</span>
+        <span className="status-item status-path">~/piterov/{active}</span>
         <PerfMeter t={t} />
         <span className="status-spacer" />
         <span className="status-langs">

@@ -11,7 +11,7 @@ export function TabBar({ active }: { active: SectionId }) {
             className="tab"
             aria-current={section.id === active ? 'true' : undefined}
           >
-            {section.file}
+            {section.label}
           </a>
         ))}
       </div>

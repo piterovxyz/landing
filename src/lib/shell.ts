@@ -3,10 +3,9 @@ import type { Content } from '../content/types.ts';
 import { type Lang, languages } from './i18n.ts';
 
 export const sections = [
-  { id: 'whoami', file: 'whoami' },
-  { id: 'projects', file: 'projects/' },
-  { id: 'skills', file: 'skills.ts' },
-  { id: 'experience', file: 'experience.log' },
+  { id: 'whoami', label: 'whoami' },
+  { id: 'experience', label: 'experience & projects' },
+  { id: 'skills', label: 'skills' },
 ] as const;
 
 export type SectionId = (typeof sections)[number]['id'];
